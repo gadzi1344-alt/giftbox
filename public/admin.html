@@ -1,0 +1,18 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GiftBox: админка</title>
+<style>*{box-sizing:border-box}body{margin:0 auto;max-width:860px;padding:24px 14px;background:#f4f6fb;color:#1c2233;font:15px system-ui,sans-serif}
+.card{background:#fff;border:1px solid #e3e7f1;border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 6px 20px #1c22331a}
+input,button{font:inherit;color:inherit;background:#fff;border:1px solid #d8deeb;border-radius:12px;padding:9px 12px}button{cursor:pointer}.go{background:#6366f1;color:#fff;border:0}
+.line{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid #eef1f8}.line b{flex:1;min-width:160px}.line input{width:110px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stats .card{font-size:28px;margin:0}.stats small{display:block;font-size:13px;opacity:.6}#app{display:none}#err{color:#d33}</style>
+<h1><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2"><path d="M12 3l8 3v6c0 5-8 9-8 9s-8-4-8-9V6zM9 12l2 2 4-4"/></svg> Админка GiftBox</h1>
+<div class="card" id="login"><input id="pass" type="password" placeholder="Пароль из консоли"> <button class="go" onclick="load()">Войти</button></div><p id="err"></p>
+<div id="app"><div class="stats" id="stats"></div><div class="card"><input id="finder" placeholder="Поиск игрока" oninput="draw()"><div id="users"></div></div>
+<div class="card"><h3>Промокоды</h3><input id="code" placeholder="КОД"> <input id="val" type="number" placeholder="Монеты"> <button class="go" onclick="load({do:'promo',code:code.value,value:val.value})">Создать</button><div id="promos"></div></div></div>
+<script>
+let D;const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+async function load(x={}){const r=await(await fetch('/api/admin',{method:'POST',body:JSON.stringify({pass:pass.value,...x})})).json();err.textContent=r.error||'';if(r.error)return;D=r;login.style.display='none';app.style.display='block';draw()}
+function draw(){const U=D.users;
+stats.innerHTML=[['Игроков',U.length],['Монет у всех',U.reduce((a,u)=>a+u.coins,0)],['Открыто кейсов',U.reduce((a,u)=>a+u.opened,0)]].map(([n,v])=>`<div class="card"><small>${n}</small>${v}</div>`).join('');
+users.innerHTML=U.filter(u=>(u.name+u.id).toLowerCase().includes(finder.value.toLowerCase())).map(u=>`<div class="line"><b>${esc(u.name)} <small>${esc(u.id)}</small></b><span>${u.coins} монет</span><input type="number" placeholder="+/-"><button onclick="load({do:'coins',id:'${esc(u.id)}',value:this.previousElementSibling.value})">Начислить</button><button onclick="load({do:'ban',id:'${esc(u.id)}'})">${u.banned?'Разбанить':'Забанить'}</button></div>`).join('');
+promos.innerHTML=Object.entries(D.promos).map(([c,v])=>`<div class="line"><b>${esc(c)}</b><span>${v} монет</span><button onclick="load({do:'delpromo',code:'${esc(c)}'})">Удалить</button></div>`).join('')}
+</script></html>
