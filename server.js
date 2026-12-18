@@ -29,6 +29,8 @@ const actions={state(){},daily:u=>daily(u),promo:(u,b)=>promo(u,b.code),
  open(u,b){const c=Number.isInteger(b.case)&&CASES[b.case];if(!c)throw'Нет кейса';const n=Math.min(5,Math.max(1,Math.trunc(+b.count)||1));
   if(u.coins<c.price*n)throw'Не хватает монет';u.coins-=c.price*n;u.opened+=n;const got=[];
   for(let k=0;k<n;k++){let r=crypto.randomInt(c.w.reduce((a,x)=>a+x)),i=0;while(r>=c.w[i])r-=c.w[i++];win(u,i);got.push(i)}return{got}},
+ sellall(u,b){const n=b.all===true?u.inv.length:Math.min(Math.trunc(+b.count)||0,u.inv.length);if(n<=0)throw'Нечего продавать';
+  const sold=u.inv.splice(u.inv.length-n,n),sum=sold.reduce((x,i)=>x+ITEMS[i][1],0);u.coins+=sum;return{sold:sum}},
  sell(u,b){const i=u.inv[b.slot];if(i===undefined)throw'Нет предмета';u.inv.splice(b.slot,1);u.coins+=ITEMS[i][1]},
  upgrade(u,b){const i=u.inv[b.slot];if(i===undefined)throw'Выбери предмет';const p=ITEMS[i][1];let base,m=0;
   if(+b.mult>0){m=+b.mult;if(![2,3,5,10].includes(m))throw'Неверный множитель';base=90/m}

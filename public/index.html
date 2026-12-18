@@ -61,7 +61,7 @@ const chest=(n,s=110)=>{const [a,b]=[['#ff5252','#b71c1c'],['#4cd964','#1b7a3a']
 const coin=svg(18,'<circle cx="32" cy="32" r="28" fill="#ffd166" stroke="#c4761b" stroke-width="6"/><path d="M32 16l5 11 11 5-11 5-5 11-5-11-11-5 11-5z" fill="#c4761b"/>');
 const ICON=['M12 20V5M5 11l7-7 7 7','M3 9h18v11H3zM3 9l2-5h14l2 5M10 13h4','M4 6h2M10 6h10M4 12h2M10 12h10M4 18h2M10 18h10','M12 12a4 4 0 100-8 4 4 0 000 8M4 21c0-5 16-5 16 0'];
 const icon=i=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${ICON[i]}"/></svg>`;
-function pop(art,text){$('pop').innerHTML=`<div class="rays float">${art}</div><b>${esc(text)}</b><button class="go" onclick="$('pop').style.display='none'">Отлично</button>`;$('pop').style.display='grid';runAnims($('pop'))}
+function pop(art,text,x=''){$('pop').innerHTML=`<div class="rays float">${art}</div><b>${esc(text)}</b>${x}<button class="go" onclick="$('pop').style.display='none'">Отлично</button>`;$('pop').style.display='grid';runAnims($('pop'))}
 const fail=t=>pop('',t);
 async function api(d,x={}){try{const r=await(await fetch('/api',{method:'POST',body:JSON.stringify({init,u:q.get('u'),k:q.get('k'),do:d,...x})})).json();if(r.error){fail(r.error);return}S=r;return r}catch{fail('Нет связи с сервером')}}
 const item=i=>`${gem(i)}<small>${S.items[i][1]}</small>`;
@@ -87,10 +87,12 @@ function draw(anim){
   <div class="card">Открой 10 кейсов: ${done}/10<div class="bar"><i style="width:${done*10}%"></i></div></div>`;
  if(tab==3)h=`<div class="card" style="text-align:center">${gem(done<10?0:7,64)}<h2>${esc(S.user.name)}</h2><small>${done<10?'Новичок':'Коллекционер'}</small>${S.user.luck?`<small>Лаки +${S.user.luck}% к шансу апгрейда</small>`:''}</div>
   <div class="card row"><input id="code" placeholder="Промокод" style="min-width:0;flex:1"><button class="go" onclick="act('promo',{code:$('code').value})">Активировать</button></div>
-  <div class="card">Инвентарь<small>Нажми на предмет, чтобы продать</small><div class="grid">${inv.map((i,n)=>`<button onclick="slot=target=null;act('sell',{slot:${n}})">${item(i)}</button>`).join('')}</div></div>`;
+  <div class="card">Инвентарь<small>Нажми на предмет, чтобы продать</small>${inv.length?`<button class="go" style="width:100%;margin-top:8px" onclick="sellAll(0)">Продать всё за ${inv.reduce((a,i)=>a+S.items[i][1],0)}</button>`:''}<div class="grid">${inv.map((i,n)=>`<button onclick="slot=target=null;act('sell',{slot:${n}})">${item(i)}</button>`).join('')}</div></div>`;
  $('main').className='';$('main').innerHTML=h;if(anim){void $('main').offsetWidth;$('main').className='in'}
 }
 function go(i){if(busy)return;tab=i;cs=null;draw(true)}
+async function sellAll(n){const go=async()=>{$('pop').style.display='none';slot=target=null;await api('sellall',n?{count:n}:{all:true});draw()};
+ if(n)return go();const t='Продать все предметы из инвентаря?';tg?.showConfirm?tg.showConfirm(t,ok=>ok&&go()):confirm(t)&&go()}
 const wait=t=>new Promise(z=>setTimeout(z,t));
 async function act(d,x){if(busy)return;const r=await api(d,x);if(r){tg?.HapticFeedback?.impactOccurred('light');draw()}}
 const cells=a=>a.map(i=>`<div>${gem(i,44)}<small>${S.items[i][1]}</small></div>`).join('');
@@ -98,7 +100,7 @@ async function openCase(n){if(busy)return;busy=true;const r=await api('open',{ca
  if(r){const x=S.cases[n],ids=x.w.map((w,i)=>w?i:-1).filter(i=>i>=0),rl=$('rl'),a=[];
   for(let k=0;k<30;k++)a.push(ids[Math.random()*ids.length|0]);a[24]=r.got[0];rl.style.transition='none';rl.style.transform='none';rl.innerHTML=cells(a);void rl.offsetWidth;
   rl.style.transition='transform 4s cubic-bezier(.12,.7,.15,1)';rl.style.transform=`translateX(${-(24*92+42-rl.parentElement.clientWidth/2)}px)`;
-  await wait(4300);tg?.HapticFeedback?.notificationOccurred('success');slot=target=null;pop(r.got.map(i=>gem(i,r.got.length>2?80:150,true)).join(''),'Выпало на '+r.got.reduce((s,i)=>s+S.items[i][1],0)+' монет')}
+  await wait(4300);tg?.HapticFeedback?.notificationOccurred('success');slot=target=null;pop(r.got.map(i=>gem(i,r.got.length>2?80:150,true)).join(''),'Выпало на '+r.got.reduce((s,i)=>s+S.items[i][1],0)+' монет',`<button onclick="sellAll(${r.got.length})">Продать всё за ${r.got.reduce((s,i)=>s+S.items[i][1],0)}</button>`)}
  busy=false;draw()}
 async function upgrade(){if(busy)return;if(!chance())return fail('Выбери предмет и цель');busy=true;const t=target,m=tm,r=await api('upgrade',{slot,target,mult:tm});
  if(r){angle+=1800+((r.roll*3.6-angle%360)+360)%360;$('arrow').style.transform=`rotate(${angle}deg)`;await wait(3700);tg?.HapticFeedback?.notificationOccurred(r.ok?'success':'error');slot=target=null;tm=0;pop(r.ok?(t!==null?gem(t,160,true):chest(2,140)):'',r.ok?(m?'+'+r.coins+' монет':'Улучшено!'):'Не повезло')}
