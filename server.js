@@ -30,11 +30,15 @@ const actions={state(){},daily:u=>daily(u),promo:(u,b)=>promo(u,b.code),
   if(u.coins<c.price*n)throw'Не хватает монет';u.coins-=c.price*n;u.opened+=n;const got=[];
   for(let k=0;k<n;k++){let r=crypto.randomInt(c.w.reduce((a,x)=>a+x)),i=0;while(r>=c.w[i])r-=c.w[i++];win(u,i);got.push(i)}return{got}},
  sell(u,b){const i=u.inv[b.slot];if(i===undefined)throw'Нет предмета';u.inv.splice(b.slot,1);u.coins+=ITEMS[i][1]},
- upgrade(u,b){const i=u.inv[b.slot],t=ITEMS[b.target];if(i===undefined||!t||t[1]<=ITEMS[i][1])throw'Выбери предмет и цель дороже';
-  const chance=Math.min(75,ITEMS[i][1]/t[1]*90),roll=crypto.randomInt(10000)/100;u.inv.splice(b.slot,1);const ok=roll<chance;if(ok)win(u,b.target);return{ok,roll}}};
+ upgrade(u,b){const i=u.inv[b.slot];if(i===undefined)throw'Выбери предмет';const p=ITEMS[i][1];let base,m=0;
+  if(+b.mult>0){m=+b.mult;if(![2,3,5,10].includes(m))throw'Неверный множитель';base=90/m}
+  else{const t=ITEMS[b.target];if(!t||t[1]<=p)throw'Выбери цель дороже';base=p/t[1]*90}
+  const chance=Math.min(95,Math.min(75,base)+(u.luck||0)),roll=crypto.randomInt(10000)/100;u.inv.splice(b.slot,1);const ok=roll<chance;let coins=0;
+  if(ok){if(m){coins=p*m;u.coins+=coins}else win(u,b.target)}return{ok,roll,coins,chance}}};
 function admin(a,id,value,code){const u=Object.hasOwn(db.users,id)?db.users[id]:null;
  if(a==='coins'&&u)u.coins=Math.max(0,u.coins+(Math.trunc(+value)||0));
  if(a==='ban'&&u)u.banned=!u.banned;
+ if(a==='luck'&&u)u.luck=Math.min(50,Math.max(0,Math.trunc(+value)||0));
  if(a==='promo'&&/^[A-Z0-9А-Я]{3,20}$/i.test(code)&&+value>0)db.promos[code.toUpperCase()]=Math.trunc(+value);
  if(a==='delpromo')delete db.promos[String(code).toUpperCase()];
  save();return u}
@@ -71,6 +75,7 @@ async function handle(up){const m=up.message;if(!m?.text||m.chat.type!=='private
   else if(cmd==='/promo'){promo(u,a1);out='Код активирован'}
   else if(isA&&cmd==='/stats')out=`Игроков: ${Object.keys(db.users).length}\nКодов: ${Object.keys(db.promos).join(', ')}`;
   else if(isA&&cmd==='/give'){const x=admin('coins',a1,a2);out=x?`${x.name}: ${x.coins} монет`:'Нет такого игрока'}
+  else if(isA&&cmd==='/luck'){const x=admin('luck',a1,a2);out=x?`${x.name}: лаки ${x.luck}%`:'Нет такого игрока'}
   else if(isA&&cmd==='/ban'){const x=admin('ban',a1);out=x?`${x.name}: ${x.banned?'забанен':'разбанен'}`:'Нет такого игрока'}
   else if(isA&&cmd==='/newpromo'){admin('promo',0,a2,a1);out='Готово'}
   else if(isA&&cmd==='/delpromo'){admin('delpromo',0,0,a1);out='Удалено'}

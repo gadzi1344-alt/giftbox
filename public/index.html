@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>GiftBox</title>
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>GiftBox</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 *{box-sizing:border-box}body{margin:0 auto;max-width:430px;padding:12px 12px 100px;background:#0b0820;color:#fff;font:600 14px system-ui,sans-serif}
@@ -29,25 +29,25 @@ nav button{border:0;background:none;box-shadow:none;-webkit-backdrop-filter:none
 .rlbox{position:relative;overflow:hidden;border-radius:22px;padding:10px 0;margin:12px 0;background:#0003;box-shadow:inset 0 2px 8px #0008}
 .rl{display:flex;gap:8px;width:max-content;will-change:transform}.rl>div{flex:0 0 84px;height:84px;border-radius:18px;display:grid;place-content:center;text-align:center;background:linear-gradient(135deg,#ffffff2e,#ffffff0a);border:1px solid #ffffff30}
 .pin{position:absolute;left:calc(50% - 2px);top:0;bottom:0;width:4px;background:#ffe08a;border-radius:4px;box-shadow:0 0 14px #ffe08a}
-body{background:linear-gradient(165deg,#12206b,#6a1b9a 50%,#d81b60) fixed;padding-top:40px}
-body::before{background:radial-gradient(40% 30% at 15% 10%,#ffd54fcc,#0000),radial-gradient(45% 35% at 90% 40%,#00e5a0aa,#0000),radial-gradient(45% 35% at 20% 90%,#ff5252aa,#0000);background-size:140% 140%}
-.card{background:linear-gradient(135deg,#ffffff40,#ffffff14)}.go{background:linear-gradient(135deg,#ff3d6e,#ffb300)!important;border-color:#fff8}
-.sel{border-color:#69f0ae!important;box-shadow:inset 0 1.5px 0 #fff9,0 0 18px #69f0ae99}nav .sel{color:#fff04d}
+*{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body{background:#000;color:#fff;padding-top:14px}
+body::before{background:radial-gradient(35% 25% at 15% 8%,#5b3bff66,#0000),radial-gradient(40% 30% at 92% 45%,#00b3ff44,#0000),radial-gradient(40% 30% at 22% 92%,#ff2e8a44,#0000);background-size:140% 140%}
+.card{background:linear-gradient(135deg,#ffffff1f,#ffffff08)}.go{background:linear-gradient(135deg,#7c5cff,#2fb8ff)!important;color:#fff!important;border-color:#ffffff55}
+.sel{border-color:#8fd3ff!important;box-shadow:inset 0 1.5px 0 #fff8,0 0 16px #5bb8ff88}nav .sel{color:#9ad7ff}
+#wheel{width:190px;height:190px;margin:6px auto}
+.hs{display:flex;gap:8px;overflow-x:auto;padding:6px 2px;scrollbar-width:none;margin-top:4px}.hs::-webkit-scrollbar{display:none}.hs>button{flex:none;width:78px;padding:8px 4px}
+.bar2{position:sticky;bottom:88px;padding-top:8px;z-index:3}.lbl{font-size:13px;opacity:.7;margin-top:2px}
 #snow i{position:fixed;top:-12px;background:#fff;border-radius:50%;pointer-events:none;z-index:4;opacity:.85;animation:fall linear infinite}@keyframes fall{to{transform:translate(40px,108vh)}}
-#lights{position:fixed;top:0;left:50%;margin-left:-215px;width:430px;height:36px;z-index:4;pointer-events:none}#lights circle{animation:blink 1.6s ease-in-out infinite}@keyframes blink{50%{opacity:.35}}
-@media(prefers-reduced-motion:reduce){#snow,#lights circle{display:none;animation:none}}body{background:#f4f6fb;color:#1c2233;padding-top:12px}body::before{background:radial-gradient(40% 30% at 15% 10%,#d7e4ff,#0000),radial-gradient(40% 35% at 90% 50%,#eadcff,#0000);animation:none}
-.pill,.card,nav,button,input,#pop button{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid #e3e7f1;box-shadow:0 6px 20px #1c22331a;color:#1c2233}.card::after{display:none}
-.go{background:linear-gradient(135deg,#6366f1,#8b5cf6)!important;color:#fff!important;border:0}.sel{border-color:#6366f1!important;box-shadow:0 0 0 3px #6366f133}
-nav button{box-shadow:none;background:none}nav .sel{background:#eef0ff;color:#4f46e5}#wheel{box-shadow:0 10px 40px #6366f144}#wheel>div{background:#fff;border-color:#e3e7f1}
-#pop{background:#f4f6fbf2;color:#1c2233;-webkit-backdrop-filter:none;backdrop-filter:none}.rlbox,#rw{background:#eef1f8;box-shadow:inset 0 2px 6px #1c223320}
-.rl>div,.ri{background:#fff;border:1px solid #e3e7f1;color:#1c2233}.pin,#rw i{background:#6366f1;box-shadow:0 0 12px #6366f1}.bar{background:#e3e7f1}.bar i{background:#6366f1}
-svg{filter:drop-shadow(0 2px 3px #1c223330)}nav svg,#wheel svg{filter:none}::placeholder{color:#8a93a8}</style>
-<header class="row"><b style="font-size:22px"><svg width="30" height="30" viewBox="0 0 64 64"><path d="M32 8l16 20H38l14 18H12l14-18H16z" fill="#2ee67a" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-linejoin="round"/><rect x="28" y="46" width="8" height="10" fill="#c46a2b"/><path d="M32 2l2 5h5l-4 3 1 5-4-3-4 3 1-5-4-3h5z" fill="#ffe14d"/></svg> GiftBox</b><span class="pill" id="bal"></span></header><div id="feed"></div><main id="main"></main><nav id="nav"></nav><div id="pop"></div>
+@media(prefers-reduced-motion:reduce){#snow{display:none}}
+</style>
+<div id="snow"></div><header class="row"><b style="font-size:22px"><svg width="30" height="30" viewBox="0 0 64 64"><path d="M32 8l16 20H38l14 18H12l14-18H16z" fill="#2ee67a" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-linejoin="round"/><rect x="28" y="46" width="8" height="10" fill="#c46a2b"/><path d="M32 2l2 5h5l-4 3 1 5-4-3-4 3 1-5-4-3h5z" fill="#ffe14d"/></svg> GiftBox</b><span class="pill" id="bal"></span></header><div id="feed"></div><main id="main"></main><nav id="nav"></nav><div id="pop"></div>
 
 <script>
+{const sn=document.getElementById('snow');for(let k=0;k<34;k++){const i=document.createElement('i'),z=2+Math.random()*4;i.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${7+Math.random()*9}s;animation-delay:-${Math.random()*14}s`;sn.appendChild(i)}}
+document.addEventListener('gesturestart',e=>e.preventDefault());
 const tg=window.Telegram?.WebApp,init=tg?.initData||'';tg?.ready();tg?.expand();
 const q=new URLSearchParams(location.search),$=id=>document.getElementById(id);
-let cs=null,mult=1,S,tab=0,slot=null,target=null,busy=false,angle=0;
+let tm=0,cs=null,mult=1,S,tab=0,slot=null,target=null,busy=false,angle=0;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const svg=(s,b,v='0 0 64 64')=>`<svg width="${s}" height="${s}" viewBox="${v}">${b}</svg>`;
 const COL=['#ff6b9d','#5cf2a0','#4db8ff','#c77dff','#2ee6d6','#ffc233','#ff6a3d','#fff04d'];
@@ -65,16 +65,17 @@ function pop(art,text){$('pop').innerHTML=`<div class="rays float">${art}</div><
 const fail=t=>pop('',t);
 async function api(d,x={}){try{const r=await(await fetch('/api',{method:'POST',body:JSON.stringify({init,u:q.get('u'),k:q.get('k'),do:d,...x})})).json();if(r.error){fail(r.error);return}S=r;return r}catch{fail('Нет связи с сервером')}}
 const item=i=>`${gem(i)}<small>${S.items[i][1]}</small>`;
-const chance=()=>slot!==null&&target!==null?Math.min(75,S.items[S.user.inv[slot]][1]/S.items[target][1]*90):0;
+const chance=()=>{if(slot===null)return 0;const p=S.items[S.user.inv[slot]][1];let b=0;if(tm)b=90/tm;else if(target!==null)b=90*p/S.items[target][1];else return 0;return Math.min(95,Math.min(75,b)+(S.user.luck||0))};
 function draw(anim){
  $('bal').innerHTML=coin+' '+S.user.coins;
  $('feed').innerHTML=S.feed.map(f=>`<span class="pill">${gem(f.i,22)} ${esc(f.name)}</span>`).join('');
  $('nav').innerHTML=['Апгрейд','Кейсы','Задания','Профиль'].map((n,i)=>`<button class="${i==tab?'sel':''}" onclick="go(${i})">${icon(i)}${n}</button>`).join('');
  const inv=S.user.inv,c=chance(),done=Math.min(S.user.opened,10);let h='';
- if(tab==0)h=`<div id="wheel" style="background:conic-gradient(#ff5fa2,#8b5cf6 ${c}%,#ffffff18 0)"><div><span class="float">${target===null?gem(5,56):gem(target,72)}</span>${c.toFixed(1)}%</div><span id="arrow" style="transform:rotate(${angle}deg)"></span></div>
-  <div class="card">Твой предмет<div class="grid">${inv.map((i,n)=>`<button class="${n===slot?'sel':''}" onclick="slot=${n};target=null;draw()">${item(i)}</button>`).join('')}</div>${inv.length?'':'<small>Пусто. Открой первый кейс.</small>'}</div>
-  ${slot===null?'':`<div class="card">Цель<div class="grid">${S.items.map((x,i)=>x[1]>S.items[inv[slot]][1]?`<button class="${i===target?'sel':''}" onclick="target=${i};draw()">${item(i)}</button>`:'').join('')}</div></div>`}
-  <button class="go wide" onclick="upgrade()">Улучшить</button>`;
+ if(tab==0){const sp=slot===null?0:S.items[inv[slot]][1];h=`<div id="wheel" style="background:conic-gradient(#7c5cff,#2fb8ff ${c}%,#ffffff18 0)"><div><span class="float">${tm?`<b style="font-size:34px">×${tm}</b>`:target===null?gem(5,52):gem(target,66)}</span>${c.toFixed(1)}%</div><span id="arrow" style="transform:rotate(${angle}deg)"></span></div>
+  <div class="lbl">Твой предмет</div><div class="hs">${inv.map((i,n)=>`<button class="${n===slot?'sel':''}" onclick="slot=${n};if(target!==null&&S.items[target][1]<=S.items[${i}][1])target=null;draw()">${item(i)}</button>`).join('')||'<small>Пусто. Открой кейс.</small>'}</div>
+  ${slot===null?'':`<div class="lbl">Получить на баланс</div><div class="hs">${[2,3,5,10].map(m=>`<button class="${m===tm?'sel':''}" onclick="tm=${m};target=null;draw()">${coin}<b> ×${m}</b><small>+${sp*m}</small></button>`).join('')}</div>
+  <div class="lbl">или предмет</div><div class="hs">${S.items.map((x,i)=>x[1]>sp?`<button class="${i===target?'sel':''}" onclick="target=${i};tm=0;draw()">${item(i)}</button>`:'').join('')}</div>`}
+  <div class="bar2"><button class="go wide" onclick="upgrade()">Улучшить</button></div>`}
  if(tab==1&&cs===null)h='<h2>Кейсы</h2><div class="grid two">'+S.cases.map((x,n)=>`<div class="card" style="text-align:center;margin:0" onclick="cs=${n};draw(true)"><div class="float">${chest(n)}</div>${x.name}<div>${pick(x).map(i=>gem(i,18)).join('')}</div><button class="go" style="width:100%;margin-top:8px">${coin} ${x.price}</button></div>`).join('')+'</div>';
  if(tab==1&&cs!==null){const x=S.cases[cs],tot=x.w.reduce((a,b)=>a+b),ids=x.w.map((w,i)=>w?i:-1).filter(i=>i>=0);
   h=`<button onclick="if(!busy){cs=null;draw(true)}">‹ Назад</button><div class="card"><div class="row"><h2 style="margin:0">${x.name}</h2>${chest(cs,56)}</div>
@@ -84,7 +85,7 @@ function draw(anim){
   <h2>Что может выпасть</h2><div class="grid two">${ids.map(i=>`<div class="card" style="margin:0;text-align:center">${gem(i,56)}<div>${S.items[i][1]} ${coin}</div><small>шанс ${(x.w[i]/tot*100).toFixed(x.w[i]/tot<.01?2:1)}%</small></div>`).join('')}</div>`}
  if(tab==2)h=`<h2>Задания</h2><div class="card row"><span>${chest(2,56)} Ежедневный бонус</span><button class="go" onclick="act('daily')">+300</button></div>
   <div class="card">Открой 10 кейсов: ${done}/10<div class="bar"><i style="width:${done*10}%"></i></div></div>`;
- if(tab==3)h=`<div class="card" style="text-align:center">${gem(done<10?0:7,64)}<h2>${esc(S.user.name)}</h2><small>${done<10?'Новичок':'Коллекционер'}</small></div>
+ if(tab==3)h=`<div class="card" style="text-align:center">${gem(done<10?0:7,64)}<h2>${esc(S.user.name)}</h2><small>${done<10?'Новичок':'Коллекционер'}</small>${S.user.luck?`<small>Лаки +${S.user.luck}% к шансу апгрейда</small>`:''}</div>
   <div class="card row"><input id="code" placeholder="Промокод" style="min-width:0;flex:1"><button class="go" onclick="act('promo',{code:$('code').value})">Активировать</button></div>
   <div class="card">Инвентарь<small>Нажми на предмет, чтобы продать</small><div class="grid">${inv.map((i,n)=>`<button onclick="slot=target=null;act('sell',{slot:${n}})">${item(i)}</button>`).join('')}</div></div>`;
  $('main').className='';$('main').innerHTML=h;if(anim){void $('main').offsetWidth;$('main').className='in'}
@@ -99,8 +100,8 @@ async function openCase(n){if(busy)return;busy=true;const r=await api('open',{ca
   rl.style.transition='transform 4s cubic-bezier(.12,.7,.15,1)';rl.style.transform=`translateX(${-(24*92+42-rl.parentElement.clientWidth/2)}px)`;
   await wait(4300);tg?.HapticFeedback?.notificationOccurred('success');slot=target=null;pop(r.got.map(i=>gem(i,r.got.length>2?80:150,true)).join(''),'Выпало на '+r.got.reduce((s,i)=>s+S.items[i][1],0)+' монет')}
  busy=false;draw()}
-async function upgrade(){if(busy)return;if(!chance())return fail('Выбери предмет и цель');busy=true;const t=target,r=await api('upgrade',{slot,target});
- if(r){angle+=1800+((r.roll*3.6-angle%360)+360)%360;$('arrow').style.transform=`rotate(${angle}deg)`;await wait(3700);tg?.HapticFeedback?.notificationOccurred(r.ok?'success':'error');slot=target=null;pop(r.ok?gem(t,160,true):'',r.ok?'Улучшено!':'Не повезло')}
+async function upgrade(){if(busy)return;if(!chance())return fail('Выбери предмет и цель');busy=true;const t=target,m=tm,r=await api('upgrade',{slot,target,mult:tm});
+ if(r){angle+=1800+((r.roll*3.6-angle%360)+360)%360;$('arrow').style.transform=`rotate(${angle}deg)`;await wait(3700);tg?.HapticFeedback?.notificationOccurred(r.ok?'success':'error');slot=target=null;tm=0;pop(r.ok?(t!==null?gem(t,160,true):chest(2,140)):'',r.ok?(m?'+'+r.coins+' монет':'Улучшено!'):'Не повезло')}
  busy=false;draw()}
 api('state').then(r=>r&&draw(true));
 </script></html>
