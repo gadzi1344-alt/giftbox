@@ -10,8 +10,12 @@ async function load(){try{if(RU){const r=await(await fetch(RU+'/get/giftbox',{he
 let tm;const save=()=>{clearTimeout(tm);tm=setTimeout(flush,800)};
 async function flush(){const s=JSON.stringify(db);try{if(RU)await fetch(RU,{method:'POST',headers:{Authorization:'Bearer '+RT},body:JSON.stringify(['SET','giftbox',s])});else fs.writeFileSync('db.json',s)}catch(e){console.log('Не удалось сохранить:',e.message)}}
 process.on('SIGTERM',async()=>{await flush();process.exit(0)});
-const ITEMS=[['a',50],['b',120],['c',250],['d',500],['e',1200],['f',3000],['g',8000],['h',20000]];
-const CASES=[{name:'Сладкий',price:100,w:[60,30,8,2,0,0,0,0]},{name:'Плюшевый',price:500,w:[10,25,30,25,8,2,0,0]},{name:'Королевский',price:2500,w:[0,0,20,35,30,11,3,1]}];
+let ITEMS;const FILE=/^[\w.-]+\.(png|webp|jpg|jpeg|gif|svg|tgs)$/i;
+try{const L=JSON.parse(fs.readFileSync(__dirname+'/items.json','utf8'));if(!Array.isArray(L)||L.length<3)throw'нужно хотя бы 3 предмета';
+ ITEMS=L.map(x=>{if(!(+x.price>0)||!x.name||(x.img&&!FILE.test(x.img))||(x.anim&&!FILE.test(x.anim)))throw'неверный предмет: '+JSON.stringify(x);return[String(x.name),Math.trunc(+x.price),x.img||null,x.anim||null]})}
+catch(e){console.log('Ошибка в items.json:',e.message||e);process.exit(1)}
+const TIERS=[['Сладкий',0,50],['Плюшевый',50,500],['Королевский',500,1e12]];
+const CASES=TIERS.map(([name,lo,hi])=>{const w=ITEMS.map(x=>x[1]>=lo&&x[1]<=hi?Math.round(1e7/Math.pow(x[1],1.2)):0),t=w.reduce((a,v)=>a+v,0),ev=w.reduce((a,v,i)=>a+v*ITEMS[i][1],0)/t;return{name,price:Math.max(10,Math.round(ev/.9/10)*10),w}}).filter(c=>c.w.some(v=>v));
 const sign=id=>crypto.createHmac('sha256',db.secret).update(String(id)).digest('hex').slice(0,24);
 function user(id,name){const u=db.users[id]||(db.users[id]={id:String(id),name:'Игрок',coins:1000,inv:[],used:[],daily:0,opened:0,banned:false});if(name)u.name=String(name).slice(0,32);return u}
 function tgUser(init){const p=new URLSearchParams(init),h=p.get('hash');p.delete('hash');
@@ -41,7 +45,10 @@ const body=req=>new Promise(res=>{let s='';req.on('data',d=>{s+=d;if(s.length>2e
 http.createServer(async(req,res)=>{
  const send=(code,o)=>{res.writeHead(code,{'Content-Type':'application/json'});res.end(JSON.stringify(o))};
  const path=req.url.split('?')[0];
- if(req.method==='GET'){if(path==='/healthz')return res.end('ok');const f={'/':'index.html','/admin':'admin.html'}[path];if(!f)return send(404,{});res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});return res.end(fs.readFileSync(__dirname+'/public/'+f))}
+ if(req.method==='GET'){if(path==='/healthz')return res.end('ok');
+  if(path.startsWith('/img/')){const n=decodeURIComponent(path.slice(5)),f=__dirname+'/public/img/'+n,ext=n.split('.').pop().toLowerCase();
+   if(!FILE.test(n)||!fs.existsSync(f))return send(404,{});
+   res.writeHead(200,{'Content-Type':{svg:'image/svg+xml',jpg:'image/jpeg',jpeg:'image/jpeg',tgs:'application/octet-stream'}[ext]||'image/'+ext,'Cache-Control':'public,max-age=3600'});return res.end(fs.readFileSync(f))}const f={'/':'index.html','/admin':'admin.html'}[path];if(!f)return send(404,{});res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});return res.end(fs.readFileSync(__dirname+'/public/'+f))}
  if(path==='/tg'){if(req.headers['x-telegram-bot-api-secret-token']!==WH)return send(403,{});const up=await body(req);send(200,{});handle(up).catch(e=>console.log(e));return}
  const b=await body(req);
  try{
